@@ -16,8 +16,16 @@
   -->
 <resources>
 
-  <style name="Theme.AvatarPicker" parent="android:Theme.Material.Light.NoActionBar" />
-  <style name="Theme.AvatarPickerAppCompat" parent="Theme.AppCompat.DayNight.NoActionBar" />
-  <style name="Theme.ComposeDialog" parent="android:Theme.Material.Dialog" />
+  <style name="Theme.AvatarPicker" parent="Theme.Material3Expressive.DynamicColors.DayNight.NoActionBar">
+    <item name="android:windowBackground">@android:color/system_surface_container_light</item>
+    <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+    <item name="android:enforceStatusBarContrast">false</item>
+    <item name="android:enforceNavigationBarContrast">false</item>
+    <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+  </style>
+  <style name="Theme.AvatarPickerAppCompat" parent="Theme.Material3Expressive.DynamicColors.DayNight.NoActionBar" />
+  <style name="Theme.ComposeDialog" parent="Theme.Material3Expressive.DayNight.Dialog" />
 
 </resources>

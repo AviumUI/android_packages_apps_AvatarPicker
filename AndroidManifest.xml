@@ -26,6 +26,7 @@
       android:dataExtractionRules="@xml/data_extraction_rules"
       android:fullBackupContent="@xml/backup_rules"
       android:label="@string/avatar_picker_title"
+      android:enableOnBackInvokedCallback="true"
       android:supportsRtl="true"
       android:theme="@style/Theme.AvatarPicker"
       tools:targetApi="31">
@@ -46,7 +47,7 @@
         android:name=".ui.AvatarPickerSetupWizardActivity"
         android:exported="true"
         android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
-        android:theme="@style/SudThemeGlif.Light"
+        android:theme="@style/SudThemeGlifExpressive.DayNight"
         android:label="@string/avatar_picker_title">
       <intent-filter>
         <action android:name="com.android.avatarpicker.SETUP_WIZARD_ACTIVITY" />

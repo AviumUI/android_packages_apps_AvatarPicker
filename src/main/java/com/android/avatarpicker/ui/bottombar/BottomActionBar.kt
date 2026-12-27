@@ -22,10 +22,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Divider
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -40,11 +40,10 @@ fun BottomActionBar(
 ) {
 
     Column(Modifier.fillMaxWidth().fillMaxHeight()) {
-        Divider(
-            Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.outlineVariant,
+        HorizontalDivider(
+            modifier = Modifier.fillMaxWidth(),
             thickness = 1.dp,
-            startIndent = 0.dp
+            color = MaterialTheme.colorScheme.outlineVariant,
         )
         Row(
             Modifier.fillMaxWidth().fillMaxHeight().padding(start = 24.dp, end = 24.dp),
@@ -53,26 +52,13 @@ fun BottomActionBar(
             ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Button(
-                onClick = onFail, colors = ButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    contentColor = MaterialTheme.colorScheme.primary,
-                    disabledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    disabledContentColor = MaterialTheme.colorScheme.primary.copy(.12f)
-                )
-            ) {
+            OutlinedButton(onClick = onFail) {
                 Text(text = stringResource(R.string.cancel))
             }
 
             Button(
-                onClick = {
-                    onSuccess()
-                }, colors = ButtonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.surfaceContainer,
-                    disabledContainerColor = MaterialTheme.colorScheme.primary.copy(.12f),
-                    disabledContentColor = MaterialTheme.colorScheme.onPrimary
-                ), enabled = doneEndabled
+                onClick = { onSuccess() },
+                enabled = doneEndabled,
             ) {
                 Text(text = stringResource(R.string.done))
             }

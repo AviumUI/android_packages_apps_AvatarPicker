@@ -28,9 +28,9 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.material.Divider
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -81,7 +81,7 @@ fun AdaptivePane(
                 }
             } else {
                 Row(
-                    modifier = Modifier.statusBarsPadding()
+                    modifier = Modifier
                         .padding(start = 24.dp, end = 24.dp, top = 24.dp),
                     horizontalArrangement = Arrangement.spacedBy(24.dp)
                 ) {
@@ -102,7 +102,10 @@ fun AdaptivePane(
                     }
 
                 }
-                Divider(color = MaterialTheme.colorScheme.primary, thickness = 1.dp)
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.outlineVariant,
+                    thickness = 1.dp
+                )
             }
         }
     }

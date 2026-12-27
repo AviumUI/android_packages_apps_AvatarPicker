@@ -23,9 +23,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
@@ -36,7 +36,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import com.android.avatarpicker.AvatarProviderApp
 import com.android.avatarpicker.domain.CAMERA
 import com.android.avatarpicker.domain.PHOTO_PICKER
@@ -49,7 +48,11 @@ import android.util.DisplayMetrics
 
 class AvatarPickerActivity : ComponentActivity() {
 
-    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class, ExperimentalMaterial3Api::class)
+    @OptIn(
+        ExperimentalMaterial3WindowSizeClassApi::class,
+        ExperimentalMaterial3Api::class,
+        ExperimentalMaterial3ExpressiveApi::class,
+    )
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -68,7 +71,8 @@ class AvatarPickerActivity : ComponentActivity() {
             AvatarPickerTheme {
                 val windowSize = calculateWindowSizeClass(this)
                 Surface(
-                    contentColor = MaterialTheme.colorScheme.surfaceContainer,
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
                 ) {
                     val showOnePane = (windowSize.widthSizeClass != WindowWidthSizeClass.Expanded)
                     val currentResult by activityViewModel.resultHandler.uiState.collectAsState()
@@ -104,11 +108,7 @@ class AvatarPickerActivity : ComponentActivity() {
                                     .background(MaterialTheme.colorScheme.onSurface.copy(.5f)),
                                 contentAlignment = Alignment.Center
                             ) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.width(64.dp),
-                                    color = MaterialTheme.colorScheme.secondary,
-                                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                                )
+                                ContainedLoadingIndicator()
                             }
                         }
                     }
